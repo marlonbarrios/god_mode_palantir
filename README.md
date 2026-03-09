@@ -4,7 +4,7 @@
 
 ## Live App
 
-**[View Live →](https://marlonbarrios.github.io/we_came_to_rule/)**
+**[View Live →](https://marlonbarrios.github.io/god_mode_palantir/)**
 
 ## Description
 
