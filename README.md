@@ -1,6 +1,6 @@
-# We came To rule
+# God Mode (Palantir)
 
-**We came To rule** is a web piece that plays a music video based in cartography presenting Germany in the 15th century with a standing king. The lyrics of the song are combined with discussion of the [Valladolid debate](https://en.wikipedia.org/wiki/Valladolid_debate).
+**God Mode (Palantir)** is a web piece that plays a music video with a scrolling ticker of lyrics addressing surveillance, prediction, and power. **Click the center of the video** to open the [Palantir (Wikipedia)](https://en.wikipedia.org/wiki/Palantir) page. Press **Spacebar** to start or pause; **F** to toggle fullscreen. Minimal layout—no other links.
 
 ## Live App
 
@@ -8,16 +8,15 @@
 
 ## Description
 
-Video and scrolling credits move in sync. The ticker describes the piece: music video, cartography, Germany in the 15th century, standing king, and the Valladolid debate. **Click the center of the video** to open the Wikipedia page for the Valladolid debate. Press **Spacebar** to start or pause; **F** to toggle fullscreen. Minimal layout—no other links.
+Video and scrolling ticker move in sync. The ticker displays the lyrics (Predict. Punish. Profit. Repeat.; God mode / God code; Palantir, etc.). **Click the center of the video** to open the [Palantir (Wikipedia)](https://en.wikipedia.org/wiki/Palantir) page. Press **Spacebar** to start or pause; **F** to toggle fullscreen. Minimal layout—no other links.
 
 ## Technical Details
 
-- Music video: cartography, Germany 15th century, standing king; lyrics combined with Valladolid debate discussion
 - Built with p5.js
 - Video (`.mov`) scaled to window height, centered, aspect ratio preserved
-- Scrolling ticker synced to video time
-- App title "We came To rule" in browser tab
-- Center of video is a clickable hotspot linking to [Valladolid debate (Wikipedia)](https://en.wikipedia.org/wiki/Valladolid_debate)
+- Scrolling ticker synced to video time (20 sec hold after “Repeat.”, then continues)
+- App title "God Mode (Palantir)" in browser tab
+- Center of video is a clickable hotspot linking to [Palantir (Wikipedia)](https://en.wikipedia.org/wiki/Palantir)
 - **F** to toggle fullscreen (whole browser)
 - Spacebar to play/pause
 

@@ -5,56 +5,57 @@ let scrollX;
 let textHeight;
 let videoDuration;
 
-// Ticker text — lyrics (Treaty of Valladolid / imperial voice)
+// Ticker text — lyrics (God mode / Palantir / empire)
 let poem = [
-    '"We came not to ask, but to rule."',
-    "We are the crown, the sword, the flame,",
-    "We name the stars, we write the frame.",
-    "The world is ours to seize, define—",
-    "By birth, by blood, by right divine.",
-    "",
-    "Gold and souls, we take them both,",
-    "In Christ's own name, we swore an oath.",
-    "To civilize, to purify,",
-    "To raise the cross and watch them die.",
-    "",
-    "This world is ours, by will, by fate,",
-    "We draw the lines, we dominate.",
-    "No need for shame, no need for doubt—",
-    "Our rule is just, our time is now.",
-    "",
-    "They are but children, beasts at best,",
-    "Born to labor, serve, and rest.",
-    "No art, no king, no sacred laws—",
-    "Their nature bent to brutish cause.",
-    "",
-    "We judge, we weigh, we cast the role—",
-    "To guide the body, rule the soul.",
-    "Let Las Casas weep and plead—",
-    "The empire moves, it does not heed.",
-    "",
-    '"Imperium sine fine…"',
-    '("Empire without end…")',
-    '"Dominium naturale…"',
-    '("Natural dominion…")',
-    '"Ex cathedra…"',
-    '("From the throne itself…")',
-    "Let them kneel before the truth.",
-    "",
-    "This world is ours, by steel, by word,",
-    "By cannon's roar and preacher's herd.",
-    "We shape the map, we break the clay—",
-    "All bends to Europe's golden day.",
-    "",
-    "Bow to the center of the world.",
-    "Rome. Castile. The holy fire.",
-    "We wrote the book.",
-    "We own the future."
+    "Predict.",
+    "Punish.",
+    "Profit.",
+    "Repeat.",
+    "They don't need bombs when they've got your thoughts,",
+    "Palantir watches what you forgot.",
+    "Drag the future into the now,",
+    "Target locked — no sweat on the brow.",
+    "Karp in the hoodie, talks of restraint,",
+    "But sells war tools dressed up as saints.",
+    "Thiel funds the myth of sovereign AI,",
+    "While JD Vance waves the flag and lies.",
+    "God mode / God code",
+    "Watching every zip code",
+    "Truth sold / blood cold",
+    "Empire in download.",
+    "Elon in orbit, dreaming of Mars,",
+    "Feeding the grid with Neural scars.",
+    "Trump at the rally, laughs and roars,",
+    "While Palantir knocks on refugee doors.",
+    "\"We don't make weapons\" — it's a joke.",
+    "Just systems that guide every drone strike spoke.",
+    "They don't drop bombs, they drop the math —",
+    "And leave no trace on the aftermath.",
+    "Input: behavior.",
+    "Output: control.",
+    "Who needs walls",
+    "when you own the soul?",
+    "God mode / kill switch",
+    "Bias baked in every glitch",
+    "Truth bent / consent gone",
+    "Feed the beast until it's dawn.",
+    "Surveillance chic / democracy hacked",
+    "Datastreams wired to military tact.",
+    "Boardroom prophets / empire disguise,",
+    "Build the war, then monetize.",
+    "Who decides who's real or threat?",
+    "Algorithm's bet, no human sweat.",
+    "Palantir smiles in grayscale tone —",
+    "The future's scripted, line by drone.",
+    "Watch the map / it breathes, it burns",
+    "History loops / and never learns.",
+    "This isn't freedom / it's prediction's grip —",
+    "God mode, baby — enjoy the script."
 ].join("  ·  ");
 
-// Invisible hotspot in center of video (opens link on click)
+// Invisible hotspot in center of video (opens Palantir Wikipedia on click)
 const HOTSPOT_RADIUS = 80;
-const VALLADOLID_DEBATE_URL = "https://en.wikipedia.org/wiki/Valladolid_debate";
+const HOTSPOT_URL = "https://en.wikipedia.org/wiki/Palantir";
 
 function preload() {
     video = createVideo('all.mov', videoLoaded);
@@ -106,11 +107,26 @@ function draw() {
         cursor(ARROW);
     }
 
-    // Draw ticker text only once; when text has fully scrolled off, show only video
+    // Draw ticker text — 20 sec pause after "Repeat." then continue
     if (videoStarted && videoDuration) {
         let textW = textWidth(poem);
         let totalScrollWidth = width + textW;
-        let progress = (video.time() / videoDuration) * 5.76 / 5;
+        const repeatSection = "Predict.  ·  Punish.  ·  Profit.  ·  Repeat.";
+        let repeatSectionWidth = textWidth(repeatSection);
+        let P1 = repeatSectionWidth / totalScrollWidth; // progress when "Repeat." has just passed
+        const maxProgress = 5.76 / 5 / 1.5 * 1.1 * 1.1 * 1.2; // 50% slower then 20% faster then 20% faster
+        let t1 = (P1 * videoDuration) / maxProgress; // time when we reach end of "Repeat."
+        const pauseDuration = 20;
+        let t = video.time();
+        let progress;
+        if (t <= t1) {
+            progress = (t / t1) * P1;
+        } else if (t < t1 + pauseDuration) {
+            progress = P1; // 20 sec hold
+        } else {
+            let remainingTime = videoDuration - (t1 + pauseDuration);
+            progress = P1 + ((t - t1 - pauseDuration) / max(remainingTime, 0.001)) * (maxProgress - P1);
+        }
         scrollX = width - (totalScrollWidth * progress);
         let textStillVisible = scrollX + textW > 0;
 
@@ -164,6 +180,6 @@ function mousePressed() {
     let centerX = width / 2;
     let centerY = height / 2;
     if (dist(mouseX, mouseY, centerX, centerY) <= HOTSPOT_RADIUS) {
-        window.open(VALLADOLID_DEBATE_URL, "_blank");
+        window.open(HOTSPOT_URL, "_blank");
     }
 }
